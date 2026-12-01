@@ -46,13 +46,15 @@ jobs:
 
       - name: Build Android Release APK
         working-directory: apps/mobile/android
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/tempo-chess.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tempo-chess-release-apk
-          path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          name: tempo-chess-apk
+          path: apps/mobile/android/app/build/outputs/apk/release/tempo-chess.apk
 
       - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -60,5 +62,5 @@ jobs:
           tag_name: apk-latest
           name: Tempo Chess Android APK (Latest)
           body: Automated Android release APK built from `main`.
-          files: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          files: apps/mobile/android/app/build/outputs/apk/release/tempo-chess.apk
           overwrite_files: true
