@@ -2,12 +2,21 @@
 target/
 Cargo.lock
 
-# Node / Expo / React Native
+# Node / React Native
 node_modules/
-.expo/
 dist/
 build/
 *.tsbuildinfo
+
+# Android / Gradle
+apps/mobile/android/.gradle/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/local.properties
+*.apk
+*.aab
+*.keystore
+!apps/mobile/android/app/debug.keystore
 
 # Env & secrets
 .env
