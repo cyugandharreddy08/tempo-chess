@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ChessPieceSvg } from '../components/ChessPieceSvg';
 import { WeaknessRadarCard } from '../components/WeaknessRadarCard';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
 import type { SkillProfile } from '../types/chess';
@@ -18,6 +19,21 @@ export function HomeScreen({ profile, onNavigate }: HomeScreenProps) {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
+      {/* Chess.com-style Primary Play Banner */}
+      <Pressable
+        style={styles.playHeroBtn}
+        onPress={() => onNavigate('Play')}
+      >
+        <View style={styles.playHeroLeft}>
+          <ChessPieceSvg piece="K" size={38} />
+          <View>
+            <Text style={styles.playHeroTitle}>Play Chess</Text>
+            <Text style={styles.playHeroSub}>10 min Rapid · vs Bot or Pass & Play</Text>
+          </View>
+        </View>
+        <Text style={styles.playHeroArrow}>▶</Text>
+      </Pressable>
+
       <View style={styles.planHeader}>
         <View style={styles.planHeaderLeft}>
           <Text style={styles.heroTitle}>Your daily plan</Text>
@@ -28,6 +44,7 @@ export function HomeScreen({ profile, onNavigate }: HomeScreenProps) {
         <Text style={styles.doneCount}>1 / 3 done</Text>
       </View>
 
+      {/* Featured Daily Puzzle Card */}
       <View style={styles.featuredCard}>
         <View style={styles.featuredTop}>
           <View style={styles.featuredTitleRow}>
@@ -43,11 +60,35 @@ export function HomeScreen({ profile, onNavigate }: HomeScreenProps) {
         </Text>
 
         <View style={styles.puzzlePreviewBox}>
-          <Text style={styles.turnLabel}>WHITE TO MOVE</Text>
-          <Text style={styles.puzzlePrompt}>
-            Find the forcing move that wins the exchange.
-          </Text>
-          <Text style={styles.puzzleMoveMeta}>Move 24 · Middlegame</Text>
+          <View style={styles.miniBoard}>
+            {[
+              ['q', null, null, 'k'],
+              [null, 'r', 'p', 'p'],
+              [null, null, null, null],
+              [null, null, 'N', null],
+            ].map((row, r) => (
+              <View key={r} style={styles.miniRow}>
+                {row.map((piece, c) => (
+                  <View
+                    key={c}
+                    style={[
+                      styles.miniSquare,
+                      { backgroundColor: (r + c) % 2 === 0 ? '#EEEED2' : '#769656' },
+                    ]}
+                  >
+                    {piece && <ChessPieceSvg piece={piece} size={18} />}
+                  </View>
+                ))}
+              </View>
+            ))}
+          </View>
+          <View style={styles.puzzlePreviewText}>
+            <Text style={styles.turnLabel}>WHITE TO MOVE</Text>
+            <Text style={styles.puzzlePrompt}>
+              Find the forcing move that wins the exchange.
+            </Text>
+            <Text style={styles.puzzleMoveMeta}>Move 24 · Middlegame</Text>
+          </View>
         </View>
 
         <View style={styles.featuredActions}>
@@ -106,14 +147,46 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bg,
   },
   content: {
-    padding: SPACING.lg,
-    gap: SPACING.lg,
+    padding: SPACING.md,
+    gap: SPACING.md,
+  },
+  playHeroBtn: {
+    backgroundColor: COLORS.primary,
+    borderBottomWidth: 4,
+    borderBottomColor: COLORS.primaryContainer,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  playHeroLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  playHeroTitle: {
+    color: COLORS.onPrimary,
+    fontSize: 19,
+    fontWeight: '800',
+  },
+  playHeroSub: {
+    color: COLORS.onPrimary,
+    fontSize: 12,
+    fontWeight: '600',
+    opacity: 0.85,
+  },
+  playHeroArrow: {
+    color: COLORS.onPrimary,
+    fontSize: 18,
+    fontWeight: '800',
   },
   planHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     gap: SPACING.sm,
+    marginTop: 4,
   },
   planHeaderLeft: {
     flex: 1,
@@ -121,25 +194,25 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: COLORS.textPrimary,
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
   },
   heroSubtitle: {
     color: COLORS.textSecondary,
-    fontSize: 14,
+    fontSize: 13,
   },
   doneCount: {
     color: COLORS.primary,
     fontSize: 13,
     fontWeight: '700',
-    marginTop: 6,
+    marginTop: 4,
   },
   featuredCard: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
     borderWidth: 1,
     borderColor: COLORS.border,
-    padding: SPACING.lg,
+    padding: SPACING.md,
     gap: SPACING.md,
   },
   featuredTop: {
@@ -154,7 +227,7 @@ const styles = StyleSheet.create({
   },
   featuredTitle: {
     color: COLORS.textPrimary,
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '700',
   },
   tagPill: {
@@ -171,7 +244,7 @@ const styles = StyleSheet.create({
   ratingText: {
     color: COLORS.primary,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   featuredMeta: {
     color: COLORS.textSecondary,
@@ -181,8 +254,29 @@ const styles = StyleSheet.create({
   puzzlePreviewBox: {
     backgroundColor: COLORS.surfaceLow,
     borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    gap: 4,
+    padding: SPACING.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  miniBoard: {
+    borderRadius: 4,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  miniRow: {
+    flexDirection: 'row',
+  },
+  miniSquare: {
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  puzzlePreviewText: {
+    flex: 1,
+    gap: 3,
   },
   turnLabel: {
     color: COLORS.primary,
@@ -192,8 +286,8 @@ const styles = StyleSheet.create({
   },
   puzzlePrompt: {
     color: COLORS.textPrimary,
-    fontSize: 14,
-    fontWeight: '500',
+    fontSize: 13,
+    fontWeight: '600',
   },
   puzzleMoveMeta: {
     color: COLORS.textSecondary,
@@ -206,19 +300,21 @@ const styles = StyleSheet.create({
   primaryBtn: {
     flex: 1,
     backgroundColor: COLORS.primary,
-    paddingVertical: 12,
+    borderBottomWidth: 3,
+    borderBottomColor: COLORS.primaryContainer,
+    paddingVertical: 11,
     borderRadius: RADIUS.sm,
     alignItems: 'center',
   },
   primaryBtnText: {
     color: COLORS.onPrimary,
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   secondaryBtn: {
     backgroundColor: COLORS.surfaceElevated,
     paddingHorizontal: 18,
-    paddingVertical: 12,
+    paddingVertical: 11,
     borderRadius: RADIUS.sm,
     alignItems: 'center',
   },
