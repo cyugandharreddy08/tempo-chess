@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
+import { Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { otaManager } from './src/ota/OtaUpdateManager';
 import { AnalyzeScreen } from './src/screens/AnalyzeScreen';
@@ -35,7 +34,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.root} edges={['top', 'bottom']}>
-        <StatusBar style="light" />
+        <StatusBar barStyle="light-content" backgroundColor={COLORS.bg} />
         <View style={styles.header}>
           <View style={styles.brandRow}>
             <View style={styles.logoBadge}>
