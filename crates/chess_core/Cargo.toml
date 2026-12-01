@@ -1,0 +1,10 @@
+[package]
+name = "chess_core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pgn-reader = { workspace = true }
+serde = { workspace = true }
+shakmaty = { workspace = true }
+thiserror = { workspace = true }

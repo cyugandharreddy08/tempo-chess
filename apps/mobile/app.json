@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "ChessAI",
+    "slug": "chess-ai-platform",
+    "version": "1.0.0",
+    "runtimeVersion": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chessplatform.app"
+    },
+    "android": {
+      "package": "com.chessplatform.app"
+    }
+  }
+}
